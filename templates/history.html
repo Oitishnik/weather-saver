@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Історія{% endblock %}
+{% block content %}
+<h2 class="mb-3">Історія пошуку</h2>
+{% if not items %}<div class="alert alert-secondary">Історія порожня.</div>{% else %}
+<table class="table bg-white shadow-sm">
+    <thead class="table-light"><tr><th>#</th><th>Запит</th><th>Знайдено міст</th><th>Час</th></tr></thead>
+    <tbody>{% for h in items %}
+    <tr><td>{{ h.id }}</td><td><a href="{{ url_for('search', city=h.query) }}">{{ h.query }}</a></td><td>{{ h.results }}</td><td>{{ h.created_at }}</td></tr>
+    {% endfor %}</tbody>
+</table>{% endif %}
+{% endblock %}

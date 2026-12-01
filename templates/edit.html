@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Редагування{% endblock %}
+{% block content %}
+<h2 class="mb-3">Редагування міста</h2>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="card p-4 shadow-sm" style="max-width: 560px">
+    <label class="form-label">Назва</label>
+    <input class="form-control mb-3" name="name" value="{{ city.name }}">
+    <label class="form-label">Нотатка</label>
+    <textarea class="form-control mb-3" name="note" rows="3">{{ city.note }}</textarea>
+    <p class="small text-muted mb-3">{{ city.country }}, {{ city.region }} · {{ city.latitude }}, {{ city.longitude }}</p>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary">Зберегти</button>
+        <a class="btn btn-secondary" href="{{ url_for('saved') }}">Скасувати</a>
+    </div>
+</form>
+{% endblock %}

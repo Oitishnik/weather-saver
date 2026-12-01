@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Результати{% endblock %}
+{% block content %}
+<form action="{{ url_for('search') }}" method="get" class="d-flex gap-2 mb-3">
+    <input class="form-control" type="text" name="city" value="{{ city }}">
+    <button class="btn btn-primary" type="submit">Знайти</button>
+</form>
+<h3 class="mb-3">Міста за запитом «{{ city }}»</h3>
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% elif not cities %}
+<div class="alert alert-secondary">За вашим запитом нічого не знайдено.</div>
+{% else %}
+<div class="row g-3">
+    {% for c in cities %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ c.name }}
+                    {% if c.external_id in saved_ids %}<span class="badge bg-success ms-1">збережено</span>{% endif %}</h5>
+                <p class="card-text mb-1"><b>Країна:</b> {{ c.country }}</p>
+                <p class="card-text mb-1"><b>Регіон:</b> {{ c.region }}</p>
+                <p class="card-text mb-1"><b>Координати:</b> {{ '%.2f'|format(c.latitude) }}, {{ '%.2f'|format(c.longitude) }}</p>
+                <p class="card-text"><b>Населення:</b> {{ '{:,}'.format(c.population).replace(',', ' ') if c.population else '—' }}</p>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a class="btn btn-outline-primary btn-sm" href="{{ url_for('weather', lat=c.latitude, lon=c.longitude, name=c.name) }}">Погода</a>
+                <form action="{{ url_for('save') }}" method="post">
+                    {% for key in ['external_id', 'name', 'country', 'region', 'latitude', 'longitude', 'population'] %}
+                    <input type="hidden" name="{{ key }}" value="{{ c[key] }}">{% endfor %}
+                    <input type="hidden" name="back" value="{{ request.full_path }}">
+                    <button class="btn btn-primary btn-sm" type="submit">Зберегти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

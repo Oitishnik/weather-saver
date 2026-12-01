@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ name }}{% endblock %}
+{% block content %}
+<h2 class="mb-3">Погода: {{ name }}</h2>
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% else %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat card text-center p-3"><div class="text-muted">Температура</div><div class="fs-2 fw-bold">{{ forecast.temperature }} °C</div></div></div>
+    <div class="col-md-3"><div class="stat card text-center p-3"><div class="text-muted">Стан</div><div class="fs-5 fw-bold">{{ forecast.description }}</div></div></div>
+    <div class="col-md-3"><div class="stat card text-center p-3"><div class="text-muted">Вологість</div><div class="fs-2 fw-bold">{{ forecast.humidity }} %</div></div></div>
+    <div class="col-md-3"><div class="stat card text-center p-3"><div class="text-muted">Вітер</div><div class="fs-2 fw-bold">{{ forecast.wind }} км/год</div></div></div>
+</div>
+<p class="text-muted small">Оновлено: {{ forecast.time }}</p>
+<img class="img-fluid border rounded mb-4 bg-white" src="{{ url_for('chart', lat=lat, lon=lon) }}" alt="Графік прогнозу">
+<table class="table table-striped bg-white">
+    <thead><tr><th>Дата</th><th>Мін, °C</th><th>Макс, °C</th><th>Опади, мм</th><th>Погода</th></tr></thead>
+    <tbody>{% for d in forecast.days %}
+    <tr><td>{{ d.date }}</td><td>{{ d.t_min }}</td><td>{{ d.t_max }}</td><td>{{ d.precipitation }}</td><td>{{ d.description }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+{% endif %}
+{% endblock %}

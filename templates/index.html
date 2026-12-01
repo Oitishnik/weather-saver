@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Пошук{% endblock %}
+{% block content %}
+<div class="hero p-5 rounded-4 mb-4">
+    <h1 class="display-6 fw-bold">Погода в будь-якому місті</h1>
+    <p class="lead mb-4">Знайдіть місто, перегляньте прогноз на 7 днів і збережіть його у свій список.</p>
+    <form action="{{ url_for('search') }}" method="get" class="d-flex gap-2">
+        <input class="form-control form-control-lg" type="text" name="city" value="{{ city or '' }}" placeholder="Наприклад: Миколаїв, Lviv, Paris">
+        <button class="btn btn-light btn-lg px-4" type="submit">Знайти</button>
+    </form>
+    {% if error %}<div class="alert alert-danger mt-3 mb-0">{{ error }}</div>{% endif %}
+</div>
+{% if history %}
+<h5>Останні запити</h5>
+{% for h in history %}<a class="btn btn-outline-primary btn-sm me-2 mb-2" href="{{ url_for('search', city=h.query) }}">{{ h.query }}</a>{% endfor %}
+{% endif %}
+{% endblock %}
