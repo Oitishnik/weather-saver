@@ -1,0 +1,6 @@
+body { background: #f2f5fa; }
+.hero { background: linear-gradient(135deg, #0d6efd, #4ea3ff); color: #fff; }
+.hero .form-control { border: none; }
+.card { border: none; }
+.stat { border-left: 4px solid #0d6efd !important; }
+.table td, .table th { vertical-align: middle; }
